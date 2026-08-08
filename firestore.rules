@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: checks if auth email corresponds to admin
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@forge.wellness';
+    }
+
+    // Static display data: Public Read, Admin Write
+    match /programs/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /trainers/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /gallery/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /testimonials/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /membership/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /faq/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Public inputs: Write-Only (create-only) for public, Admin Read/Write
+    match /contact/{document} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+    match /newsletter/{document} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

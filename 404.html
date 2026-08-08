@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FORGE | 404 Page Not Found</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+  <meta name="description" content="The metabolic protocol or layout grid you are looking for has been moved or doesn't exist.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forge: {
+              bg: '#F7F5F2',
+              primary: '#171717',
+              secondary: '#6F6F6F',
+              accent: '#C88A3D',
+              border: '#E8E3DC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F5F2;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="h-full flex items-center justify-center px-6">
+  
+  <div class="max-w-md w-full text-center flex flex-col items-center">
+    
+    <!-- Premium Branding Logo -->
+    <div class="flex items-center gap-1.5 mb-12">
+      <span class="text-lg font-black tracking-[0.25em] text-forge-primary">FORGE</span>
+      <span class="w-1.5 h-1.5 bg-forge-accent rounded-full mb-1"></span>
+    </div>
+
+    <!-- Huge Number indicator -->
+    <h1 class="text-8xl md:text-9xl font-black text-forge-primary tracking-tighter mb-4 select-none">
+      404
+    </h1>
+    
+    <!-- Title -->
+    <h2 class="text-xs font-bold uppercase tracking-[0.25em] text-forge-accent mb-6">
+      PROTOCOL INTERRUPTED.
+    </h2>
+
+    <!-- Explanation -->
+    <p class="text-forge-secondary text-sm leading-relaxed mb-10 font-medium">
+      The somatic link, metabolic page, or dashboard profile you are trying to query does not exist or has been recalibrated.
+    </p>
+
+    <!-- Return button CTA -->
+    <a href="/" 
+       class="inline-block px-8 py-4 bg-forge-primary hover:bg-forge-accent text-white text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+      Return To Hub
+    </a>
+
+  </div>
+
+</body>
+</html>

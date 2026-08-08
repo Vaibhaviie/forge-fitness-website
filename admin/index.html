@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FORGE | Administrative Calibration Control</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forge: {
+              bg: '#F7F5F2',
+              card: '#FFFFFF',
+              primary: '#171717',
+              secondary: '#6F6F6F',
+              accent: '#C88A3D',
+              accentDark: '#A96C2F',
+              border: '#E8E3DC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Core custom styles -->
+  <link rel="stylesheet" href="../src/css/styles.css">
+  
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-forge-bg text-forge-primary font-sans antialiased overflow-x-hidden selection:bg-forge-accent selection:text-white">
+
+  <!-- Grain background layer -->
+  <div class="grain-overlay pointer-events-none fixed inset-0 z-50 opacity-[0.015]"></div>
+
+  <!-- AUTH STATE: ADMIN LOGIN PANEL -->
+  <div id="login-container" class="min-h-screen flex items-center justify-center p-6 relative">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-forge-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-forge-accentDark/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md bg-white border border-forge-border/60 rounded-3xl p-8 md:p-10 shadow-lg relative z-10">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 mb-4 group">
+          <span class="text-xl font-black tracking-widest text-forge-primary">FORGE</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span>
+        </a>
+        <h2 class="text-lg font-bold uppercase tracking-widest text-forge-secondary">ADMIN CALIBRATION</h2>
+        <p class="text-xs text-forge-secondary/60 mt-1 font-medium">Authentication required to execute protocols</p>
+      </div>
+
+      <!-- Error message box -->
+      <div id="login-error-msg" class="hidden mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-semibold"></div>
+
+      <!-- Login Form -->
+      <form id="admin-login-form" class="flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <label for="admin-email" class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Calibrator Email</label>
+          <input type="email" 
+                 id="admin-email" 
+                 placeholder="admin@forge.wellness" 
+                 required
+                 class="px-6 py-4 rounded-2xl bg-forge-bg/40 border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium transition-colors">
+        </div>
+        
+        <div class="flex flex-col gap-2">
+          <label for="admin-password" class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Access Key / Password</label>
+          <input type="password" 
+                 id="admin-password" 
+                 placeholder="••••••••" 
+                 required
+                 class="px-6 py-4 rounded-2xl bg-forge-bg/40 border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium transition-colors">
+        </div>
+
+        <button type="submit" 
+                id="login-submit-btn" 
+                class="magnetic-btn w-full py-5 bg-forge-primary hover:bg-forge-accent text-white text-xs font-bold uppercase tracking-widest rounded-2xl transition-colors duration-300 shadow-md">
+          Authenticate
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD STATE: MANAGEMENT CONTROL (Hidden initially) -->
+  <div id="dashboard-container" class="hidden min-h-screen flex flex-col md:flex-row">
+    
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-forge-border/60 flex flex-col justify-between shrink-0 p-6 md:p-8 z-30">
+      <div class="flex flex-col gap-8">
+        <!-- Logo -->
+        <div class="flex items-center justify-between">
+          <a href="../index.html" class="flex items-center gap-1.5">
+            <span class="text-xl font-black tracking-widest text-forge-primary">FORGE</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span>
+          </a>
+          <span class="text-[9px] font-bold bg-forge-accent/15 text-forge-accent px-2 py-0.5 rounded">ADMIN</span>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-x-visible pb-3 md:pb-0">
+          <button class="nav-tab-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-colors duration-300 w-full bg-forge-primary text-white shrink-0" data-tab="settings">
+            <i data-lucide="settings" class="w-4 h-4"></i> Hero Settings
+          </button>
+          <button class="nav-tab-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-colors duration-300 w-full text-forge-secondary hover:bg-forge-bg hover:text-forge-primary shrink-0" data-tab="programs">
+            <i data-lucide="dumbbell" class="w-4 h-4"></i> Programs
+          </button>
+          <button class="nav-tab-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-colors duration-300 w-full text-forge-secondary hover:bg-forge-bg hover:text-forge-primary shrink-0" data-tab="trainers">
+            <i data-lucide="users" class="w-4 h-4"></i> Trainers
+          </button>
+          <button class="nav-tab-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-colors duration-300 w-full text-forge-secondary hover:bg-forge-bg hover:text-forge-primary shrink-0" data-tab="gallery">
+            <i data-lucide="image" class="w-4 h-4"></i> Gallery
+          </button>
+          <button class="nav-tab-btn flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-colors duration-300 w-full text-forge-secondary hover:bg-forge-bg hover:text-forge-primary shrink-0" data-tab="inquiries">
+            <i data-lucide="mail" class="w-4 h-4"></i> Inquiries
+          </button>
+        </nav>
+      </div>
+
+      <!-- Logout Actions & Seed database helper -->
+      <div class="flex flex-col gap-4 mt-8">
+        <button id="seed-db-btn" class="w-full text-center py-3 border border-forge-accent/40 text-forge-accent hover:bg-forge-accent hover:text-white rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+          Seed Database
+        </button>
+        <button id="admin-logout-btn" class="w-full text-center py-3 bg-forge-bg hover:bg-red-500/10 hover:text-red-500 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all duration-300 text-forge-secondary active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+          End Session
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow p-6 md:p-12 z-20 overflow-y-auto max-h-screen">
+      
+      <!-- SUB-PANEL: Settings -->
+      <section id="panel-settings" class="tab-panel flex flex-col gap-8">
+        <div class="border-b border-forge-border/60 pb-6">
+          <h1 class="text-3xl font-black tracking-tight">HERO CALIBRATION</h1>
+          <p class="text-xs text-forge-secondary font-medium">Update index subtitle, header overlay typography, and image backgrounds</p>
+        </div>
+
+        <form id="hero-settings-form" class="bg-white border border-forge-border/40 rounded-3xl p-6 md:p-8 flex flex-col gap-6 max-w-2xl shadow-sm">
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Hero Subtitle</label>
+            <input type="text" id="edit-hero-subtitle" required class="px-6 py-4 rounded-xl bg-forge-bg/30 border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium">
+          </div>
+          
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Hero Title</label>
+            <textarea id="edit-hero-title" rows="2" required class="px-6 py-4 rounded-xl bg-forge-bg/30 border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Hero Background Image URL</label>
+            <input type="url" id="edit-hero-image" required class="px-6 py-4 rounded-xl bg-forge-bg/30 border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium">
+          </div>
+
+          <button type="submit" class="py-4 bg-forge-primary hover:bg-forge-accent text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-all duration-300 self-start px-8 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+            Save Settings
+          </button>
+        </form>
+      </section>
+
+      <!-- SUB-PANEL: Programs -->
+      <section id="panel-programs" class="tab-panel hidden flex flex-col gap-8">
+        <div class="flex justify-between items-center border-b border-forge-border/60 pb-6">
+          <div>
+            <h1 class="text-3xl font-black tracking-tight">FEATURED PROTOCOLS</h1>
+            <p class="text-xs text-forge-secondary font-medium">Edit metabolic lifting grids and custom somatic yoga blocks</p>
+          </div>
+          <button onclick="openAddForm('program')" class="px-5 py-3 bg-forge-primary hover:bg-forge-accent text-white text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+            Add Protocol
+          </button>
+        </div>
+
+        <div id="admin-programs-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Dynamic Content entries list -->
+        </div>
+      </section>
+
+      <!-- SUB-PANEL: Trainers -->
+      <section id="panel-trainers" class="tab-panel hidden flex flex-col gap-8">
+        <div class="flex justify-between items-center border-b border-forge-border/60 pb-6">
+          <div>
+            <h1 class="text-3xl font-black tracking-tight">TRAINING SPECIALISTS</h1>
+            <p class="text-xs text-forge-secondary font-medium">Manage directories of biomechanical directors and dietician experts</p>
+          </div>
+          <button onclick="openAddForm('trainer')" class="px-5 py-3 bg-forge-primary hover:bg-forge-accent text-white text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+            Add Trainer
+          </button>
+        </div>
+
+        <div id="admin-trainers-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Dynamic Content entries list -->
+        </div>
+      </section>
+
+      <!-- SUB-PANEL: Gallery -->
+      <section id="panel-gallery" class="tab-panel hidden flex flex-col gap-8">
+        <div class="flex justify-between items-center border-b border-forge-border/60 pb-6">
+          <div>
+            <h1 class="text-3xl font-black tracking-tight">VISUAL ESSAY ARCHIVE</h1>
+            <p class="text-xs text-forge-secondary font-medium">Manage background graphics, space previews, and training photos</p>
+          </div>
+          <button onclick="openAddForm('gallery')" class="px-5 py-3 bg-forge-primary hover:bg-forge-accent text-white text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+            Add Photo Shot
+          </button>
+        </div>
+
+        <div id="admin-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Dynamic Content entries list -->
+        </div>
+      </section>
+
+      <!-- SUB-PANEL: Inquiries -->
+      <section id="panel-inquiries" class="tab-panel hidden flex flex-col gap-8">
+        <div class="border-b border-forge-border/60 pb-6">
+          <h1 class="text-3xl font-black tracking-tight">CONTACT & INTAKES</h1>
+          <p class="text-xs text-forge-secondary font-medium">Read incoming registration profiles, biometrics goals, and target protocols</p>
+        </div>
+
+        <div id="admin-inquiries-list" class="flex flex-col gap-4">
+          <!-- Dynamic contact form inputs list -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- POP-UP CRUD MODAL DIALOGS -->
+  <div id="crud-modal" class="fixed inset-0 bg-forge-primary/40 backdrop-blur-sm z-[999] flex items-center justify-center p-6 hidden">
+    <div class="w-full max-w-lg bg-white border border-forge-border/60 rounded-3xl p-8 shadow-xl relative">
+      <button onclick="closeCrudModal()" class="absolute top-6 right-6 text-forge-secondary hover:text-forge-primary">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 id="modal-title" class="text-xl font-bold uppercase tracking-tight mb-6">ADD PROTOCOL</h3>
+      
+      <!-- Modal form slot -->
+      <form id="crud-form" class="flex flex-col gap-5">
+        <!-- Injected fields go here dynamically -->
+      </form>
+    </div>
+  </div>
+
+  <!-- JS WIRING -->
+  <!-- Firebase compat libraries -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  
+  <!-- Configs & core scripts -->
+  <script src="../src/js/config.js"></script>
+  <script src="../src/js/firebase-service.js"></script>
+  <script src="../src/js/admin.js"></script>
+
+</body>
+</html>

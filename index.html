@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FORGE | Built for Strength. Designed for Life.</title>
+  
+  <!-- SEO Meta Tags -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+  <meta name="description" content="FORGE is a premium, high-end fitness and wellness lifestyle brand combining strength training, recovery, and elite coaching into a singular editorial experience.">
+  <meta name="keywords" content="FORGE, luxury fitness, strength training, wellness, recovery, personal coaching, boutique fitness">
+  <meta name="author" content="FORGE Lifestyle">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FORGE | Built for Strength. Designed for Life.">
+  <meta property="og:description" content="Experience high-end physical cultivation, advanced recovery, and editorial lifestyle fitness with FORGE.">
+  <meta property="og:image" content="https://forge.wellness/assets/og-image.jpg">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="FORGE | Built for Strength. Designed for Life.">
+  <meta property="twitter:description" content="Experience high-end physical cultivation, advanced recovery, and editorial lifestyle fitness with FORGE.">
+  
+  <!-- Google Fonts - Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forge: {
+              bg: '#F7F5F2',
+              card: '#FFFFFF',
+              primary: '#171717',
+              secondary: '#6F6F6F',
+              accent: '#C88A3D',
+              accentDark: '#A96C2F',
+              border: '#E8E3DC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+            tightest: '-0.05em'
+          },
+          spacing: {
+            'safe-bottom': 'env(safe-area-inset-bottom)',
+            'safe-top': 'env(safe-area-inset-top)'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Core Styles -->
+  <link rel="stylesheet" href="./src/css/styles.css">
+  
+  <!-- GSAP & ScrollTrigger for premium animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-forge-bg text-forge-primary font-sans antialiased overflow-x-hidden selection:bg-forge-accent selection:text-white">
+
+  <!-- AWWWARDS PRELOADER / INTRO SCREEN -->
+  <div id="preloader" class="fixed inset-0 z-[9999] bg-forge-primary flex flex-col justify-between p-8 md:p-16 text-forge-bg pointer-events-none">
+    <!-- Top info -->
+    <div class="flex justify-between items-center text-xs tracking-[0.2em] uppercase opacity-60">
+      <span>FORGE &copy; 2026</span>
+      <span>BUILT FOR STRENGTH</span>
+    </div>
+    
+    <!-- Large Center Text & Progress -->
+    <div class="my-auto flex flex-col justify-center items-start">
+      <div class="overflow-hidden">
+        <h2 id="loader-title" class="text-4xl md:text-7xl font-extrabold tracking-tightest leading-none translate-y-full">
+          DESIGNED FOR LIFE.
+        </h2>
+      </div>
+      <div class="w-full max-w-md h-[1px] bg-forge-bg/20 mt-8 relative overflow-hidden">
+        <div id="loader-bar" class="absolute top-0 left-0 h-full w-0 bg-forge-accent transition-all duration-300 ease-out"></div>
+      </div>
+      <span id="loader-percentage" class="text-xs font-mono mt-2 tracking-widest opacity-60">00%</span>
+    </div>
+
+    <!-- Bottom Curtain overlay slides -->
+    <div id="preloader-curtain" class="absolute inset-0 bg-forge-accent -z-10 translate-y-full"></div>
+  </div>
+
+  <!-- BG GRAIN EFFECT -->
+  <div class="grain-overlay pointer-events-none fixed inset-0 z-[9998] opacity-[0.015]"></div>
+
+  <!-- STICKY HEADER -->
+  <header id="main-header" class="fixed top-0 left-0 w-full z-[110] transform transition-all duration-500 py-6 px-6 md:px-12 flex justify-between items-center">
+    <!-- Brand Logo -->
+    <a href="#" class="group z-[110] flex items-center gap-2">
+      <span class="brand-logo-text text-xl md:text-2xl font-extrabold tracking-widest transition-colors duration-300">FORGE</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-forge-accent group-hover:scale-150 transition-transform duration-300"></span>
+    </a>
+
+    <!-- Desktop Navigation Links (Adapts from mobile) -->
+    <nav class="desktop-nav-container hidden md:flex items-center gap-8 backdrop-blur-md py-2 px-8 rounded-full shadow-sm transition-colors duration-500">
+      <a href="#programs" class="nav-link-item text-sm font-medium transition-colors duration-300">Programs</a>
+      <a href="#facilities" class="nav-link-item text-sm font-medium transition-colors duration-300">Facilities</a>
+      <a href="#coaching" class="nav-link-item text-sm font-medium transition-colors duration-300">Coaching</a>
+      <a href="#stories" class="nav-link-item text-sm font-medium transition-colors duration-300">Stories</a>
+      <a href="#pricing" class="nav-link-item text-sm font-medium transition-colors duration-300">Pricing</a>
+    </nav>
+
+    <!-- Desktop CTA Button -->
+    <div class="hidden md:block">
+      <a href="#contact" class="magnetic-btn relative overflow-hidden inline-flex items-center justify-center bg-forge-primary text-white text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-forge-accent transition-colors duration-300 z-10 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2 active:scale-95">
+        <span>Inquire Now</span>
+      </a>
+    </div>
+
+    <!-- Mobile Navigation Toggle -->
+    <button id="menu-toggle" aria-label="Toggle Menu" class="z-[110] relative w-12 h-12 flex items-center justify-center rounded-full transition-colors duration-300 md:hidden touch-manipulation">
+      <div class="hamburger-icon flex flex-col justify-between w-5 h-3.5 transition-transform duration-300 pointer-events-none">
+        <span class="hamburger-bar w-full h-[1.5px] transition-all duration-300 origin-center"></span>
+        <span class="hamburger-bar w-2/3 h-[1.5px] transition-all duration-300 origin-center self-end"></span>
+        <span class="hamburger-bar w-full h-[1.5px] transition-all duration-300 origin-center"></span>
+      </div>
+    </button>
+  </header>
+
+  <!-- Fullscreen Mobile Navigation Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[105] bg-forge-primary flex flex-col justify-between px-8 py-24 translate-x-full transition-transform duration-500 ease-out md:hidden">
+    <!-- Background flowing soft gradient blobs -->
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-forge-accent/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-forge-accentDark/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    
+    <!-- Nav Links -->
+    <div class="flex flex-col gap-6 text-left my-auto">
+      <div class="overflow-hidden">
+        <a href="#programs" class="mobile-nav-link block text-4xl font-extrabold tracking-tightest text-white hover:text-forge-accent transition-colors duration-300 py-1 font-jakarta">Programs</a>
+      </div>
+      <div class="overflow-hidden">
+        <a href="#facilities" class="mobile-nav-link block text-4xl font-extrabold tracking-tightest text-white hover:text-forge-accent transition-colors duration-300 py-1 font-jakarta">Facilities</a>
+      </div>
+      <div class="overflow-hidden">
+        <a href="#coaching" class="mobile-nav-link block text-4xl font-extrabold tracking-tightest text-white hover:text-forge-accent transition-colors duration-300 py-1 font-jakarta">Coaching</a>
+      </div>
+      <div class="overflow-hidden">
+        <a href="#stories" class="mobile-nav-link block text-4xl font-extrabold tracking-tightest text-white hover:text-forge-accent transition-colors duration-300 py-1 font-jakarta">Stories</a>
+      </div>
+      <div class="overflow-hidden">
+        <a href="#pricing" class="mobile-nav-link block text-4xl font-extrabold tracking-tightest text-white hover:text-forge-accent transition-colors duration-300 py-1 font-jakarta">Pricing</a>
+      </div>
+    </div>
+
+    <!-- Bottom Actions & Inquiries -->
+    <div class="flex flex-col gap-6 pb-safe-bottom relative z-10">
+      <div class="h-[1px] bg-white/10"></div>
+      <div class="flex justify-between items-center text-xs tracking-wider uppercase text-white/60">
+        <span>Inquiries</span>
+        <a href="mailto:membership@forge.wellness" class="hover:text-forge-accent text-white transition-colors">membership@forge.wellness</a>
+      </div>
+      <a href="#contact" class="w-full text-center bg-forge-accent text-white py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-forge-accentDark transition-colors duration-300">
+        Inquire Now
+      </a>
+    </div>
+  </div>
+
+  <!-- CINEMATIC HERO SECTION -->
+  <section id="hero" class="relative min-h-[100dvh] flex flex-col justify-between items-center px-6 md:px-12 py-24 overflow-hidden bg-[#171717]">
+    
+    <!-- Hero Media Background (Cinematic Image/Overlay) -->
+    <div id="hero-media-wrapper" class="absolute inset-0 z-0 scale-110 overflow-hidden pointer-events-none opacity-40 transition-transform duration-700">
+      <!-- Generative image path placeholder, will use premium aesthetics -->
+      <div id="hero-gradient" class="absolute inset-0 bg-gradient-to-b from-[#171717]/60 via-transparent to-[#171717] z-10"></div>
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop" 
+           alt="FORGE Cinematic Strength Training" 
+           id="hero-img" 
+           class="w-full h-full object-cover select-none">
+    </div>
+
+    <!-- Background moving soft gradient glow -->
+    <div class="absolute inset-0 z-0 opacity-20 pointer-events-none overflow-hidden">
+      <div class="absolute top-[20%] left-[30%] w-[50vw] h-[50vw] bg-forge-accent/20 rounded-full blur-[100px] animate-blob"></div>
+    </div>
+
+    <!-- Empty Spacer for Top Grid alignment -->
+    <div></div>
+
+    <!-- Main Content Box -->
+    <div class="w-full max-w-5xl z-10 flex flex-col text-left md:text-center items-start md:items-center mt-12 md:mt-0">
+      <div class="overflow-hidden mb-2">
+        <span id="hero-subtitle" class="inline-block text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-forge-accent translate-y-full">
+          Built for Strength. Designed for Life.
+        </span>
+      </div>
+      
+      <div class="overflow-hidden mb-8 max-w-4xl">
+        <h1 id="hero-title" class="text-4xl sm:text-5xl md:text-8xl font-black text-forge-bg tracking-tightest leading-tight translate-y-full">
+          REDEFINE YOUR <br class="hidden md:inline"><span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-bg">POTENTIAL.</span>
+        </h1>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="hero-ctas" class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto opacity-0 translate-y-8">
+        <a href="#programs" class="magnetic-btn px-8 py-4 bg-forge-primary hover:bg-forge-accent border border-white/10 hover:border-transparent text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-lg text-center active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2">
+          Explore Programs
+        </a>
+        <a href="#pricing" class="px-8 py-4 border border-white/20 hover:bg-white/10 hover:border-white text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 text-center backdrop-blur-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">
+          View Memberships
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Indicator -->
+    <div id="hero-footer" class="w-full z-10 flex justify-between items-end text-forge-bg/60 text-xs tracking-wider opacity-0 translate-y-4">
+      <div class="hidden md:block">
+        <span>EST. 2026</span>
+      </div>
+      <!-- Scroll Indicator Animation -->
+      <div class="flex flex-col items-center gap-2 mx-auto md:mx-0">
+        <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-forge-bg/40">Scroll to Explore</span>
+        <div class="w-[1px] h-10 bg-forge-bg/20 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1/2 bg-forge-accent animate-scroll-indicator"></div>
+        </div>
+      </div>
+      <div class="hidden md:block text-right">
+        <span>CULTIVATING BODY & MIND</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: FEATURED PROGRAMS -->
+  <section id="programs" class="relative py-24 md:py-32 px-6 md:px-12 bg-forge-bg border-b border-forge-border/60">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-6">
+        <div class="max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">01 / CORE SYSTEMS</span>
+          <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-editorial leading-tight">
+            FEATURED <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">PROTOCOLS.</span>
+          </h2>
+        </div>
+        <p class="text-forge-secondary text-sm md:text-base max-w-sm font-medium leading-relaxed">
+          Meticulously structured training programs targeting distinct physical thresholds, designed for lasting neurological and metabolic transformation.
+        </p>
+      </div>
+
+      <!-- Asymmetric Grid Container (Populated dynamically, with fallback markup) -->
+      <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- CARD 1: Large (Col span 2) -->
+        <div class="program-card group relative bg-white border border-forge-border/40 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 md:col-span-2 flex flex-col justify-between p-8 min-h-[350px] md:min-h-[450px]">
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/95 via-forge-primary/45 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Athletic Conditioning" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="z-10 self-end text-white/50 text-xs font-bold uppercase tracking-widest">
+            METABOLIC + STRENGTH
+          </div>
+          <div class="z-10 mt-auto">
+            <span class="text-forge-accent text-xs font-bold uppercase tracking-widest block mb-1">PROTOCOL I</span>
+            <h3 class="text-2xl md:text-3xl font-black text-white tracking-tightest mb-3">ATHLETIC CONDITIONING</h3>
+            <p class="text-white/70 text-xs md:text-sm max-w-md mb-6 leading-relaxed">
+              High-output energy system development combining explosive lifting structures and multi-planar conditioning to maximize VO2 thresholds.
+            </p>
+            <a href="#contact" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-forge-accent hover:text-white transition-colors duration-300">
+              Inquire About Protocol <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 2: Square (Col span 1) -->
+        <div class="program-card group relative bg-white border border-forge-border/40 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between p-8 min-h-[350px] md:min-h-[450px]">
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/95 via-forge-primary/45 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2020&auto=format&fit=crop" 
+                 alt="Mindful Mobility" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="z-10 self-end text-white/50 text-xs font-bold uppercase tracking-widest">
+            NEUROLOGICAL + MOBILITY
+          </div>
+          <div class="z-10 mt-auto">
+            <span class="text-forge-accent text-xs font-bold uppercase tracking-widest block mb-1">PROTOCOL II</span>
+            <h3 class="text-2xl font-black text-white tracking-tightest mb-3">ATHLETIC YOGA</h3>
+            <p class="text-white/70 text-xs leading-relaxed mb-6">
+              Precision myofascial release, joint articulation, and deep somatic breathing to release chronic neurological tone.
+            </p>
+            <a href="#contact" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-forge-accent hover:text-white transition-colors duration-300">
+              Inquire <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 3: Square (Col span 1) -->
+        <div class="program-card group relative bg-white border border-forge-border/40 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between p-8 min-h-[350px] md:min-h-[450px]">
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/95 via-forge-primary/45 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Hypertrophy Development" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="z-10 self-end text-white/50 text-xs font-bold uppercase tracking-widest">
+            STRENGTH + PHYSIQUE
+          </div>
+          <div class="z-10 mt-auto">
+            <span class="text-forge-accent text-xs font-bold uppercase tracking-widest block mb-1">PROTOCOL III</span>
+            <h3 class="text-2xl font-black text-white tracking-tightest mb-3">STRENGTH LAB</h3>
+            <p class="text-white/70 text-xs leading-relaxed mb-6">
+              Focused progressive resistance loading aiming at myofibrillar hypertrophy, mechanical tension, and lifting mechanics.
+            </p>
+            <a href="#contact" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-forge-accent hover:text-white transition-colors duration-300">
+              Inquire <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 4: Large (Col span 2) -->
+        <div class="program-card group relative bg-white border border-forge-border/40 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 md:col-span-2 flex flex-col justify-between p-8 min-h-[350px] md:min-h-[450px]">
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/95 via-forge-primary/45 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1600881333168-2ef49b341f30?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Recovery Protocols" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="z-10 self-end text-white/50 text-xs font-bold uppercase tracking-widest">
+            RESTORATION + PHYSIOLOGY
+          </div>
+          <div class="z-10 mt-auto">
+            <span class="text-forge-accent text-xs font-bold uppercase tracking-widest block mb-1">PROTOCOL IV</span>
+            <h3 class="text-2xl md:text-3xl font-black text-white tracking-tightest mb-3">RECOVERY SANCTUARY</h3>
+            <p class="text-white/70 text-xs md:text-sm max-w-md mb-6 leading-relaxed">
+              Contrast therapy, infrared heat sessions, hyperbaric oxygen chambers, and compression wear sequences to rapidly clear fatigue.
+            </p>
+            <a href="#contact" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-forge-accent hover:text-white transition-colors duration-300">
+              Inquire About Protocol <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE SCROLLING TEXT MARQUEE -->
+  <div class="w-full bg-forge-primary py-6 overflow-hidden select-none border-t border-b border-white/5 relative z-10 transform -rotate-1.5 scale-[1.03] shadow-md my-4">
+    <div class="flex whitespace-nowrap gap-12 text-forge-accent/20 text-3xl sm:text-5xl font-black uppercase tracking-[0.2em] animate-marquee">
+      <span>STRENGTH PROTOCOLS</span>
+      <span>•</span>
+      <span>RECOVERY SYSTEMS</span>
+      <span>•</span>
+      <span>BIOMETRIC ANALYSIS</span>
+      <span>•</span>
+      <span>SOMATIC MOVEMENT</span>
+      <span>•</span>
+      <span>STRENGTH PROTOCOLS</span>
+      <span>•</span>
+      <span>RECOVERY SYSTEMS</span>
+      <span>•</span>
+      <span>BIOMETRIC ANALYSIS</span>
+      <span>•</span>
+      <span>SOMATIC MOVEMENT</span>
+    </div>
+  </div>
+
+  <!-- SECTION 02: WHY CHOOSE FORGE (Editorial Magazine Layout) -->
+  <section id="why-forge" class="relative py-24 md:py-32 px-6 md:px-12 bg-[#FDFBF7] overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-20 md:mb-28">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-forge-accent block mb-4">02 / THE METHODOLOGY</span>
+        <h2 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-editorial leading-tight text-forge-primary">
+          PHYSICAL CULTIVATION, <span class="text-forge-accent font-light italic">REFINED.</span>
+        </h2>
+        <div class="h-[1px] w-24 bg-forge-accent mt-8 mb-8"></div>
+        <p class="text-forge-secondary text-base md:text-lg leading-relaxed font-normal max-w-2xl">
+          FORGE is the architectural antithesis of commercial fitness. We replace crowded layouts with premium, client-centered spaces and scientific protocols designed for peak human conditioning.
+        </p>
+      </div>
+
+      <!-- Splitscreen Layout -->
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+        
+        <!-- Left Side: Sticky Visual Spread -->
+        <div class="w-full lg:w-5/12 lg:sticky lg:top-32 h-fit">
+          <div class="relative rounded-3xl overflow-hidden border border-forge-border/40 aspect-[3/4] group">
+            <div class="absolute inset-0 bg-forge-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1544033527-b192daee1f5b?q=80&w=800&auto=format&fit=crop" 
+                 alt="Scientific human cultivation" 
+                 class="w-full h-full object-cover transition-transform duration-700 desaturate">
+          </div>
+          <div class="mt-6 flex justify-between items-center text-xs tracking-widest uppercase text-forge-secondary font-mono">
+            <span>[ SYSTEM PROTOCOL 02 ]</span>
+            <span>FORGE PRIVATE RESERVE</span>
+          </div>
+        </div>
+
+        <!-- Right Side: Clean Editorial Features (Not boxed!) -->
+        <div id="why-forge-cards" class="w-full lg:w-7/12 flex flex-col gap-16 md:gap-20">
+          
+          <!-- FEATURE 1 -->
+          <div class="flex flex-col gap-6 group">
+            <div class="flex justify-between items-baseline border-b border-forge-border/60 pb-4">
+              <span class="text-3xl md:text-4xl font-light italic text-forge-accent font-mono">01 / DIAGNOSTICS</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-forge-secondary">Calibrated baseline</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-forge-primary tracking-tightest group-hover:text-forge-accent transition-colors duration-300">
+              Precision Diagnostic Profiling
+            </h3>
+            <p class="text-forge-secondary text-sm md:text-base leading-relaxed font-normal">
+              Every client journey begins with comprehensive metabolic rate tests, movement range analysis, and biometric baseline profiling. We do not guess. We track metrics to verify progressive strength improvements.
+            </p>
+            <div class="flex flex-wrap gap-x-8 gap-y-3 text-xs font-semibold text-forge-primary mt-2">
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> VO2 Max Metrics
+              </span>
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> Dexa Body Scan
+              </span>
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> Movement Diagnostics
+              </span>
+            </div>
+          </div>
+
+          <!-- FEATURE 2 -->
+          <div class="flex flex-col gap-6 group">
+            <div class="flex justify-between items-baseline border-b border-forge-border/60 pb-4">
+              <span class="text-3xl md:text-4xl font-light italic text-forge-accent font-mono">02 / PROTOCOL</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-forge-secondary">Collaborative care</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-forge-primary tracking-tightest group-hover:text-forge-accent transition-colors duration-300">
+              Unified Coaching Ecosystem
+            </h3>
+            <p class="text-forge-secondary text-sm md:text-base leading-relaxed font-normal">
+              Our private personal training coaches, yoga masters, physiotherapists, and diagnostic nutritionists collaborate in a single, seamless channel to direct your training and accelerate optimal recovery.
+            </p>
+            <div class="flex flex-wrap gap-x-8 gap-y-3 text-xs font-semibold text-forge-primary mt-2">
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> Real-time Profile Sync
+              </span>
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> Assigned Clinicians
+              </span>
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> Custom Calorie Matrix
+              </span>
+            </div>
+          </div>
+
+          <!-- FEATURE 3 -->
+          <div class="flex flex-col gap-6 group">
+            <div class="flex justify-between items-baseline border-b border-forge-border/60 pb-4">
+              <span class="text-3xl md:text-4xl font-light italic text-forge-accent font-mono">03 / ENVIRONMENT</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-forge-secondary">Acoustic & thermal control</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-forge-primary tracking-tightest group-hover:text-forge-accent transition-colors duration-300">
+              Architectural Recovery Havens
+            </h3>
+            <p class="text-forge-secondary text-sm md:text-base leading-relaxed font-normal">
+              Step into spaces engineered with custom ambient lighting, air filtration grids, clean acoustic buffers, and private cold plunges. Every room is designed to enhance concentration, strength focus, and deep physical calm.
+            </p>
+            <div class="flex flex-wrap gap-x-8 gap-y-3 text-xs font-semibold text-forge-primary mt-2">
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> 7.2°C Cold Plunge
+              </span>
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> HEPA Air Filtration
+              </span>
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span> Custom Sound Isolation
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: PREMIUM FACILITIES (Interactive Hover Switch) -->
+  <section id="facilities" class="relative py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden border-t border-b border-forge-border/40">
+    <div class="max-w-7xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3 text-center md:text-left">03 / THE SANCTUARY</span>
+      <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-editorial leading-tight mb-16 text-center md:text-left">
+        ARCHITECTURAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">SPACES.</span>
+      </h2>
+
+      <!-- Interactive Swap Panel -->
+      <div class="flex flex-col lg:flex-row gap-12 items-center">
+        <!-- List container -->
+        <div class="w-full lg:w-1/2 flex flex-col divide-y divide-forge-border/70">
+          
+          <div class="facility-item group py-6 cursor-pointer flex justify-between items-center transition-all duration-300"
+               data-image="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop">
+            <div class="flex items-center gap-6">
+              <span class="text-sm font-mono text-forge-secondary/40 font-bold transition-colors duration-300 group-hover:text-forge-accent">01</span>
+              <div class="facility-text-wrapper transition-transform duration-300 group-hover:translate-x-3">
+                <h3 class="text-lg md:text-xl font-extrabold text-forge-secondary group-hover:text-forge-primary transition-colors duration-300">THE ATHLETIC GRID</h3>
+                <span class="facility-desc text-[10px] md:text-xs font-semibold text-forge-secondary/40 block mt-1 transition-colors duration-300">Biomechanical lifting bays and progressive loading systems</span>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-forge-secondary/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+          </div>
+
+          <div class="facility-item group py-6 cursor-pointer flex justify-between items-center transition-all duration-300"
+               data-image="https://images.unsplash.com/photo-1600881333168-2ef49b341f30?q=80&w=2070&auto=format&fit=crop">
+            <div class="flex items-center gap-6">
+              <span class="text-sm font-mono text-forge-secondary/40 font-bold transition-colors duration-300 group-hover:text-forge-accent">02</span>
+              <div class="facility-text-wrapper transition-transform duration-300 group-hover:translate-x-3">
+                <h3 class="text-lg md:text-xl font-extrabold text-forge-secondary group-hover:text-forge-primary transition-colors duration-300">THE RECOVERY SUITE</h3>
+                <span class="facility-desc text-[10px] md:text-xs font-semibold text-forge-secondary/40 block mt-1 transition-colors duration-300">Cryotherapy plunge chambers and advanced compression recovery</span>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-forge-secondary/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+          </div>
+
+          <div class="facility-item group py-6 cursor-pointer flex justify-between items-center transition-all duration-300"
+               data-image="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop">
+            <div class="flex items-center gap-6">
+              <span class="text-sm font-mono text-forge-secondary/40 font-bold transition-colors duration-300 group-hover:text-forge-accent">03</span>
+              <div class="facility-text-wrapper transition-transform duration-300 group-hover:translate-x-3">
+                <h3 class="text-lg md:text-xl font-extrabold text-forge-secondary group-hover:text-forge-primary transition-colors duration-300">THE PILATES STUDIO</h3>
+                <span class="facility-desc text-[10px] md:text-xs font-semibold text-forge-secondary/40 block mt-1 transition-colors duration-300">Clinical reformer platforms and deep somatic alignment</span>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-forge-secondary/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+          </div>
+
+          <div class="facility-item group py-6 cursor-pointer flex justify-between items-center transition-all duration-300"
+               data-image="https://images.unsplash.com/photo-1599447421416-3414500d18a5?q=80&w=2070&auto=format&fit=crop">
+            <div class="flex items-center gap-6">
+              <span class="text-sm font-mono text-forge-secondary/40 font-bold transition-colors duration-300 group-hover:text-forge-accent">04</span>
+              <div class="facility-text-wrapper transition-transform duration-300 group-hover:translate-x-3">
+                <h3 class="text-lg md:text-xl font-extrabold text-forge-secondary group-hover:text-forge-primary transition-colors duration-300">THE INFRARED SANCTUARY</h3>
+                <span class="facility-desc text-[10px] md:text-xs font-semibold text-forge-secondary/40 block mt-1 transition-colors duration-300">Detoxing dry heat saunas and restorative light therapy</span>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-forge-secondary/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>
+          </div>
+
+        </div>
+
+        <!-- Image preview card (interactive swap anchor) -->
+        <div class="w-full lg:w-1/2 h-[350px] md:h-[500px] relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-lg">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/50 to-transparent z-10"></div>
+          <img id="facility-preview-img" 
+               src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop" 
+               alt="FORGE Premium Facility Showcase" 
+               class="w-full h-full object-cover transition-all duration-500 select-none scale-100">
+          
+          <div class="absolute bottom-8 left-8 z-10 text-white">
+            <p class="text-xs uppercase tracking-widest font-bold text-forge-accent mb-1">FORGE EXPERIENCE</p>
+            <h4 id="facility-preview-title" class="text-xl font-bold uppercase tracking-tight">THE ATHLETIC GRID</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: PERSONAL COACHING -->
+  <section id="coaching" class="relative py-24 md:py-32 px-6 md:px-12 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-center">
+      
+      <!-- Coach Portrait Collage -->
+      <div class="w-full md:w-1/2 relative flex justify-center items-center">
+        <!-- Main Image -->
+        <div class="w-full max-w-[420px] aspect-[3/4] rounded-3xl overflow-hidden border border-forge-border/40 shadow-xl relative z-10">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/40 to-transparent"></div>
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" 
+               alt="FORGE Personal Coach" 
+               class="w-full h-full object-cover select-none">
+        </div>
+        <!-- Decorative back plate floating card -->
+        <div class="absolute -top-6 -right-6 md:right-8 w-48 h-48 rounded-2xl bg-forge-accent/5 border border-forge-accent/10 -z-0 backdrop-blur-sm hidden sm:block"></div>
+        <div class="absolute -bottom-8 -left-6 md:left-8 p-6 rounded-2xl bg-white border border-forge-border/50 shadow-lg z-20 max-w-[200px] hidden sm:block">
+          <span class="text-forge-accent text-3xl font-black block tracking-tightest mb-1">1-ON-1</span>
+          <p class="text-[10px] text-forge-secondary uppercase tracking-widest font-bold">Custom movement calibration protocols</p>
+        </div>
+      </div>
+
+      <!-- Coaching Copy & Pillars -->
+      <div class="w-full md:w-1/2 flex flex-col gap-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">04 / CUSTOM DEVELOPMENT</span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight mb-6">
+            WE DO NOT TRAIN. <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">WE CALIBRATE.</span>
+          </h2>
+          <p class="text-forge-secondary text-sm md:text-base leading-relaxed font-medium">
+            Forget generic reps and checklists. Our custom training framework structures coaching around direct biometrics analysis, aligning muscular movement, neural response, and diagnostic nutritional programming to secure long-term physical efficiency.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          
+          <div class="flex gap-4 items-start pb-6 border-b border-forge-border/60">
+            <div class="w-10 h-10 rounded-full bg-forge-accent/10 flex items-center justify-center text-forge-accent shrink-0 font-mono text-sm font-bold">01</div>
+            <div>
+              <h3 class="text-base font-bold uppercase tracking-wider text-forge-primary mb-1">Bespoke Athletic Blueprint</h3>
+              <p class="text-xs text-forge-secondary leading-relaxed font-medium">Custom workout paths tailored specifically to structural baselines, kinetic profiles, and heart-rate zones.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start pb-6 border-b border-forge-border/60">
+            <div class="w-10 h-10 rounded-full bg-forge-accent/10 flex items-center justify-center text-forge-accent shrink-0 font-mono text-sm font-bold">02</div>
+            <div>
+              <h3 class="text-base font-bold uppercase tracking-wider text-forge-primary mb-1">Metabolic Nutrition Design</h3>
+              <p class="text-xs text-forge-secondary leading-relaxed font-medium">Meal calibration blueprints built from macronutrient thresholds and metabolic tracking logs.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start">
+            <div class="w-10 h-10 rounded-full bg-forge-accent/10 flex items-center justify-center text-forge-accent shrink-0 font-mono text-sm font-bold">03</div>
+            <div>
+              <h3 class="text-base font-bold uppercase tracking-wider text-forge-primary mb-1">Bi-Weekly Diagnostic Scans</h3>
+              <p class="text-xs text-forge-secondary leading-relaxed font-medium">Regular movement mapping and visceral fat metric check-ins to continually optimize physical output levels.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 05: TRANSFORMATION STORIES (Before/After Slider) -->
+  <section id="stories" class="relative py-24 md:py-32 px-6 md:px-12 bg-forge-bg border-b border-forge-border/60">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+        
+        <!-- Left: Text content -->
+        <div class="w-full lg:w-5/12 flex flex-col gap-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">05 / VERIFIED METRICS</span>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight mb-6">
+              REAL RESULTS. <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">VERIFIED METRICS.</span>
+            </h2>
+            <p class="text-forge-secondary text-sm leading-relaxed font-medium">
+              We focus on metrics over motivation. Explore our clients' tangible physiological shifts, showing improvements in visceral fat index, cardiovascular endurance, and structural lifting load capabilities.
+            </p>
+          </div>
+
+          <!-- Stagger stats indicators -->
+          <div class="grid grid-cols-2 gap-6">
+            <div class="p-6 border border-forge-border/50 rounded-2xl bg-white/40 backdrop-blur-sm">
+              <span class="text-3xl md:text-4xl font-extrabold tracking-tightest text-forge-primary block mb-1">-8.4%</span>
+              <span class="text-[10px] text-forge-secondary uppercase tracking-widest font-bold">AVG BODY FAT DROP</span>
+            </div>
+            <div class="p-6 border border-forge-border/50 rounded-2xl bg-white/40 backdrop-blur-sm">
+              <span class="text-3xl md:text-4xl font-extrabold tracking-tightest text-forge-primary block mb-1">+42%</span>
+              <span class="text-[10px] text-forge-secondary uppercase tracking-widest font-bold">SKELETAL MUSCLE VO2</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-forge-secondary italic font-medium">
+            *All results are compiled from clinical DEXA scans and baseline metabolic tracking tests over a 12-week protocol.
+          </p>
+        </div>
+
+        <!-- Right: Interactive Before/After slider widget -->
+        <div class="w-full lg:w-7/12 flex flex-col items-center">
+          <div id="before-after-slider" class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border border-forge-border/40 select-none cursor-ew-resize">
+            
+            <!-- After Image -->
+            <img src="./assets/images/after.jpg" 
+                 alt="After Training Protocol" 
+                 class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+            <div class="absolute bottom-6 right-6 z-10 bg-forge-primary/85 text-white px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">AFTER (12 WEEKS)</div>
+
+            <!-- Before Image (Width bound by JS mask) -->
+            <div class="before-image-mask absolute inset-0 w-1/2 overflow-hidden border-r-2 border-forge-accent z-20 pointer-events-none">
+              <img src="./assets/images/before.jpg" 
+                   alt="Before Training Protocol" 
+                   class="absolute inset-0 w-full h-full object-cover max-w-none pointer-events-none select-none">
+              <div class="absolute bottom-6 left-6 z-10 bg-forge-accent/85 text-white px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">BEFORE</div>
+            </div>
+
+            <!-- Slider Control Bar handle -->
+            <div class="slider-handle absolute top-0 bottom-0 w-[2px] bg-forge-accent z-30 pointer-events-none flex items-center justify-center" style="left: 50%;">
+              <div class="w-12 h-12 rounded-full bg-forge-accent text-white flex items-center justify-center shadow-lg border border-white/20 select-none shrink-0 pointer-events-none">
+                <i data-lucide="chevrons-left-right" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+          <span class="text-[10px] text-forge-secondary uppercase tracking-[0.2em] font-semibold mt-4 flex items-center gap-2">
+            <i data-lucide="grab" class="w-4 h-4"></i> Drag slider to calibrate changes
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: TRAINER SHOWCASE -->
+  <section id="trainers" class="relative py-24 md:py-32 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-6">
+        <div class="max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">06 / HUMAN PERFORMANCE</span>
+          <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-editorial leading-tight">
+            ELITE <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">CULTIVATORS.</span>
+          </h2>
+        </div>
+        <p class="text-forge-secondary text-sm md:text-base max-w-sm font-medium leading-relaxed">
+          Our coaches are qualified diagnostic researchers, sports biomechanists, and injury recovery specialists in elite performance.
+        </p>
+      </div>
+
+      <!-- Grid of Trainer Cards -->
+      <div id="trainers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- TRAINER 1 -->
+        <div class="trainer-card group flex flex-col bg-forge-bg/30 border border-forge-border/40 rounded-3xl p-4 hover:shadow-xl hover:bg-white hover:border-transparent transition-all duration-500">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-forge-border/30 relative mb-6">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Marcus Thorne - Director of Biomechanics" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="px-2 pb-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-forge-primary">Marcus Thorne</h3>
+              <span class="h-[1px] w-8 bg-forge-accent"></span>
+            </div>
+            <p class="text-xs text-forge-accent uppercase tracking-widest font-bold mb-4">Director of Biomechanics</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-bold text-forge-secondary bg-forge-bg/60 border border-forge-border/40 px-2.5 py-1 rounded-full">Kinetic Profiling</span>
+              <span class="text-[10px] font-bold text-forge-secondary bg-forge-bg/60 border border-forge-border/40 px-2.5 py-1 rounded-full">Olympic Lifting</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAINER 2 -->
+        <div class="trainer-card group flex flex-col bg-forge-bg/30 border border-forge-border/40 rounded-3xl p-4 hover:shadow-xl hover:bg-white hover:border-transparent transition-all duration-500">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-forge-border/30 relative mb-6">
+            <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Sophia Vance - Somatic Movement Lead" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="px-2 pb-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-forge-primary">Sophia Vance</h3>
+              <span class="h-[1px] w-8 bg-forge-accent"></span>
+            </div>
+            <p class="text-xs text-forge-accent uppercase tracking-widest font-bold mb-4">Somatic Movement Lead</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-bold text-forge-secondary bg-forge-bg/60 border border-forge-border/40 px-2.5 py-1 rounded-full">Myofascial Release</span>
+              <span class="text-[10px] font-bold text-forge-secondary bg-forge-bg/60 border border-forge-border/40 px-2.5 py-1 rounded-full">Vinyasa Mechanics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAINER 3 -->
+        <div class="trainer-card group flex flex-col bg-forge-bg/30 border border-forge-border/40 rounded-3xl p-4 hover:shadow-xl hover:bg-white hover:border-transparent transition-all duration-500">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-forge-border/30 relative mb-6">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
+                 alt="David Chen - Performance Nutritionist" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          </div>
+          <div class="px-2 pb-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-forge-primary">David Chen</h3>
+              <span class="h-[1px] w-8 bg-forge-accent"></span>
+            </div>
+            <p class="text-xs text-forge-accent uppercase tracking-widest font-bold mb-4">Metabolic Dietetics</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-bold text-forge-secondary bg-forge-bg/60 border border-forge-border/40 px-2.5 py-1 rounded-full">Metabolic Rate Analysis</span>
+              <span class="text-[10px] font-bold text-forge-secondary bg-forge-bg/60 border border-forge-border/40 px-2.5 py-1 rounded-full">Hypertrophy Dietetics</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: MEMBERSHIP PLANS -->
+  <section id="pricing" class="relative py-24 md:py-32 px-6 md:px-12 bg-forge-bg border-t border-b border-forge-border/60">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 md:mb-24">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">07 / THE MEMBERSHIP</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight mb-6">
+          INVEST IN YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">PHYSIOLOGY.</span>
+        </h2>
+        <p class="text-forge-secondary text-sm font-medium leading-relaxed">
+          Premium structured memberships matching physical expectations. Private, high-end guidance tailored strictly around lifestyle performance.
+        </p>
+      </div>
+
+      <!-- Pricing Plans Layout (3 tiers) -->
+      <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- PLAN 1 -->
+        <div class="bg-white border border-forge-border/50 rounded-3xl p-8 flex flex-col justify-between hover:shadow-xl transition-shadow duration-500">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-forge-secondary block mb-2">01 / STRENGTH PROTOCOL</span>
+            <h3 class="text-2xl font-black text-forge-primary tracking-tightest mb-6">CORE TRAINING</h3>
+            <div class="flex items-baseline gap-2 mb-8">
+              <span class="text-4xl font-extrabold text-forge-primary">$250</span>
+              <span class="text-forge-secondary text-xs font-bold uppercase tracking-wider">/ MONTH</span>
+            </div>
+            
+            <div class="h-[1px] bg-forge-border mb-8"></div>
+            
+            <ul class="flex flex-col gap-4 text-xs font-medium text-forge-secondary mb-12">
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Full facility access to The Athletic Grid</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> 4 Individual 1-on-1 coaching consultations</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Standard movement diagnostics profile</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Private locker & towel services</li>
+            </ul>
+          </div>
+          
+          <a href="#contact" class="w-full text-center py-4 border border-forge-primary hover:bg-forge-primary hover:text-white transition-colors duration-300 rounded-full text-xs font-bold uppercase tracking-widest">
+            Begin Calibration
+          </a>
+        </div>
+
+        <!-- PLAN 2 (RECOMMENDED) -->
+        <div class="bg-white border-2 border-forge-accent rounded-3xl p-8 flex flex-col justify-between shadow-lg relative transform md:-translate-y-4">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-forge-accent text-white px-4 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest">RECOMMENDED</div>
+          
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-forge-accent block mb-2">02 / UNIFIED ECOSYSTEM</span>
+            <h3 class="text-2xl font-black text-forge-primary tracking-tightest mb-6">TOTAL PERFORMANCE</h3>
+            <div class="flex items-baseline gap-2 mb-8">
+              <span class="text-4xl font-extrabold text-forge-primary">$450</span>
+              <span class="text-forge-secondary text-xs font-bold uppercase tracking-wider">/ MONTH</span>
+            </div>
+            
+            <div class="h-[1px] bg-forge-border mb-8"></div>
+            
+            <ul class="flex flex-col gap-4 text-xs font-medium text-forge-secondary mb-12">
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Unlimited facility access to Grid & Yoga</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> 8 Individual 1-on-1 coaching consultations</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Complete bi-weekly metabolic diagnostics</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> 4 Contrast Recovery Suite sessions / month</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Customized nutritional blueprints</li>
+            </ul>
+          </div>
+          
+          <a href="#contact" class="w-full text-center py-4 bg-forge-primary text-white hover:bg-forge-accent transition-colors duration-300 rounded-full text-xs font-bold uppercase tracking-widest">
+            Begin Calibration
+          </a>
+        </div>
+
+        <!-- PLAN 3 -->
+        <div class="bg-white border border-forge-border/50 rounded-3xl p-8 flex flex-col justify-between hover:shadow-xl transition-shadow duration-500">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-forge-secondary block mb-2">03 / FORGE ELITE</span>
+            <h3 class="text-2xl font-black text-forge-primary tracking-tightest mb-6">BESPOKE SYSTEM</h3>
+            <div class="flex items-baseline gap-2 mb-8">
+              <span class="text-4xl font-extrabold text-forge-primary">$800</span>
+              <span class="text-forge-secondary text-xs font-bold uppercase tracking-wider">/ MONTH</span>
+            </div>
+            
+            <div class="h-[1px] bg-forge-border mb-8"></div>
+            
+            <ul class="flex flex-col gap-4 text-xs font-medium text-forge-secondary mb-12">
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> 24/7 keycard access to private VIP bays</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Unlimited 1-on-1 coaching & daily check-ins</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Blood diagnostic review & DNA mapping baselines</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Daily chef-prepared post-workout recovery meals</li>
+              <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-forge-accent"></i> Unlimited Infrared & Cold Plunge access</li>
+            </ul>
+          </div>
+          
+          <a href="#contact" class="w-full text-center py-4 border border-forge-primary hover:bg-forge-primary hover:text-white transition-colors duration-300 rounded-full text-xs font-bold uppercase tracking-widest">
+            Begin Calibration
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 08: GALLERY (Visual Essay with Filter) -->
+  <section id="gallery" class="relative py-24 md:py-32 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Header & Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">08 / ARCHIVE</span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight">
+            VISUAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">ESSAYS.</span>
+          </h2>
+        </div>
+        
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider">
+          <button class="gallery-filter-btn px-6 py-2.5 rounded-full bg-forge-primary text-white border border-transparent transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2" data-filter="all">All Shots</button>
+          <button class="gallery-filter-btn px-6 py-2.5 rounded-full bg-forge-bg text-forge-secondary border border-forge-border/40 hover:bg-forge-primary/5 transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2" data-filter="spaces">Spaces</button>
+          <button class="gallery-filter-btn px-6 py-2.5 rounded-full bg-forge-bg text-forge-secondary border border-forge-border/40 hover:bg-forge-primary/5 transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2" data-filter="training">Training</button>
+          <button class="gallery-filter-btn px-6 py-2.5 rounded-full bg-forge-bg text-forge-secondary border border-forge-border/40 hover:bg-forge-primary/5 transition-all duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2" data-filter="recovery">Recovery</button>
+        </div>
+      </div>
+
+      <!-- Asymmetrical Gallery Grid (CSS Grid Composition) -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- SHOT 1 -->
+        <div class="gallery-item lg:col-span-2 aspect-[16/10] group relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-sm animate-card-init" data-category="spaces">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop" 
+               alt="FORGE Spaces Grid" 
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/80 via-forge-primary/20 to-transparent opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10 text-white cursor-pointer">
+            <span class="text-[10px] uppercase font-mono tracking-widest text-forge-accent mb-1">+52.3702° N / SPACES</span>
+            <h4 class="text-sm font-bold uppercase tracking-wider">THE ATHLETIC GRID BASE</h4>
+          </div>
+        </div>
+
+        <!-- SHOT 2 -->
+        <div class="gallery-item lg:col-span-1 aspect-[4/5] group relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-sm animate-card-init" data-category="training">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop" 
+               alt="FORGE Iron Training" 
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/80 via-forge-primary/20 to-transparent opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10 text-white cursor-pointer">
+            <span class="text-[10px] uppercase font-mono tracking-widest text-forge-accent mb-1">+31.9505° W / TRAINING</span>
+            <h4 class="text-sm font-bold uppercase tracking-wider">KINETIC CALIBRATION</h4>
+          </div>
+        </div>
+
+        <!-- SHOT 3 -->
+        <div class="gallery-item lg:col-span-1 aspect-[4/5] group relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-sm animate-card-init" data-category="recovery">
+          <img src="https://images.unsplash.com/photo-1600881333168-2ef49b341f30?q=80&w=800&auto=format&fit=crop" 
+               alt="FORGE Cold Plunge Recovery" 
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/80 via-forge-primary/20 to-transparent opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10 text-white cursor-pointer">
+            <span class="text-[10px] uppercase font-mono tracking-widest text-forge-accent mb-1">+23.1204° N / RECOVERY</span>
+            <h4 class="text-sm font-bold uppercase tracking-wider">INFRARED CONTRAST PLUNGE</h4>
+          </div>
+        </div>
+
+        <!-- SHOT 4 -->
+        <div class="gallery-item lg:col-span-1 aspect-[4/5] group relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-sm animate-card-init" data-category="training">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop" 
+               alt="FORGE Yoga Somatic Training" 
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/80 via-forge-primary/20 to-transparent opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10 text-white cursor-pointer">
+            <span class="text-[10px] uppercase font-mono tracking-widest text-forge-accent mb-1">+14.2801° S / TRAINING</span>
+            <h4 class="text-sm font-bold uppercase tracking-wider">SOMATIC MOBILITY FLOW</h4>
+          </div>
+        </div>
+
+        <!-- SHOT 5 -->
+        <div class="gallery-item lg:col-span-1 aspect-[4/5] group relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-sm animate-card-init" data-category="spaces">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop" 
+               alt="FORGE Spaces Reform Studio" 
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/80 via-forge-primary/20 to-transparent opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10 text-white cursor-pointer">
+            <span class="text-[10px] uppercase font-mono tracking-widest text-forge-accent mb-1">+52.3702° N / SPACES</span>
+            <h4 class="text-sm font-bold uppercase tracking-wider">THE REFORM PILATES BAY</h4>
+          </div>
+        </div>
+
+        <!-- SHOT 6 -->
+        <div class="gallery-item lg:col-span-3 aspect-[24/10] group relative rounded-3xl overflow-hidden border border-forge-border/40 shadow-sm animate-card-init" data-category="recovery">
+          <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?q=80&w=800&auto=format&fit=crop" 
+               alt="FORGE recovery compressions" 
+               loading="lazy"
+               decoding="async"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none">
+          <div class="absolute inset-0 bg-gradient-to-t from-forge-primary/80 via-forge-primary/20 to-transparent opacity-30 md:opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 z-10 text-white cursor-pointer">
+            <span class="text-[10px] uppercase font-mono tracking-widest text-forge-accent mb-1">+40.7128° N / RECOVERY</span>
+            <h4 class="text-sm font-bold uppercase tracking-wider">COMPRESSION RESTORATION</h4>
+          </div>
+        </div>
+      </div>   </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 09: COMMUNITY (Animated Metric Counters) -->
+  <section id="community" class="relative py-24 px-6 md:px-12 bg-forge-bg border-b border-forge-border/60">
+    <div class="max-w-7xl mx-auto bg-white border border-forge-border/40 rounded-3xl p-12 md:p-20 relative overflow-hidden shadow-sm">
+      <!-- Background subtle floating gold blob -->
+      <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-forge-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center relative z-10 divide-y md:divide-y-0 md:divide-x divide-forge-border/60">
+        
+        <!-- Counter 1 -->
+        <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-forge-accent block mb-3">GLOBAL MEMBERS</span>
+          <div class="flex items-baseline justify-center text-forge-primary">
+            <span class="text-5xl md:text-7xl font-black tracking-tightest counter-val" data-target="5200">0</span>
+            <span class="text-2xl md:text-3xl font-extrabold text-forge-accent">+</span>
+          </div>
+          <p class="text-xs text-forge-secondary font-medium mt-3">Calibrated active profiles worldwide</p>
+        </div>
+
+        <!-- Counter 2 -->
+        <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-forge-accent block mb-3">DIAGNOSTIC VISITS</span>
+          <div class="flex items-baseline justify-center text-forge-primary">
+            <span class="text-5xl md:text-7xl font-black tracking-tightest counter-val" data-target="99">0</span>
+            <span class="text-2xl md:text-3xl font-extrabold text-forge-accent">.4%</span>
+          </div>
+          <p class="text-xs text-forge-secondary font-medium mt-3">Monthly client protocol compliance</p>
+        </div>
+
+        <!-- Counter 3 -->
+        <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-forge-accent block mb-3">ELITE SCIENTISTS</span>
+          <div class="flex items-baseline justify-center text-forge-primary">
+            <span class="text-5xl md:text-7xl font-black tracking-tightest counter-val" data-target="12">0</span>
+            <span class="text-2xl md:text-3xl font-extrabold text-forge-accent"></span>
+          </div>
+          <p class="text-xs text-forge-secondary font-medium mt-3">Director-level coaching specialists</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: TESTIMONIALS (Carousel Track Layout) -->
+  <section id="testimonials" class="relative py-24 md:py-32 px-6 md:px-12 bg-white border-b border-forge-border/60">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header with slider controls -->
+      <div class="flex justify-between items-end mb-16 md:mb-24">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">10 / SOMATIC EXPERIENCES</span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight">
+            CLIENT <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">EVALUATIONS.</span>
+          </h2>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div class="flex gap-3">
+          <button id="prev-testimonial" aria-label="Previous Review" class="w-12 h-12 rounded-full border border-forge-border/60 hover:bg-forge-primary hover:text-white hover:border-transparent flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2 active:scale-90">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-testimonial" aria-label="Next Review" class="w-12 h-12 rounded-full border border-forge-border/60 hover:bg-forge-primary hover:text-white hover:border-transparent flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2 active:scale-90">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Testimonial Slider Container -->
+      <div class="overflow-hidden relative w-full px-2 py-4">
+        <div id="testimonial-track" class="flex gap-6 transition-transform duration-500 ease-out" style="transform: translateX(0px);">
+          
+          <!-- Testimonial 1 -->
+          <div class="testimonial-slide w-full md:w-[480px] shrink-0 p-8 border border-forge-border/50 bg-forge-bg/25 rounded-3xl flex flex-col justify-between min-h-[280px]">
+            <div>
+              <div class="flex items-center gap-1 text-forge-accent mb-6">
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+              </div>
+              <p class="text-forge-primary text-sm md:text-base font-semibold leading-relaxed mb-8">
+                "The contrast therapy sequences combined with Thorne's biomechanical lifting protocols completely changed how I manage daily executive stress. It is a clinical approach to absolute luxury."
+              </p>
+            </div>
+            <div class="flex justify-between items-center border-t border-forge-border/60 pt-4">
+              <div>
+                <h4 class="text-xs font-bold text-forge-primary uppercase tracking-wider">Dr. Elena Rostova</h4>
+                <p class="text-[10px] text-forge-secondary font-medium uppercase tracking-widest mt-0.5">Cognitive Neuro-scientist</p>
+              </div>
+              <span class="text-[10px] font-bold text-forge-accent bg-forge-accent/10 px-2 py-0.5 rounded-full">Member since '23</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-slide w-full md:w-[480px] shrink-0 p-8 border border-forge-border/50 bg-forge-bg/25 rounded-3xl flex flex-col justify-between min-h-[280px]">
+            <div>
+              <div class="flex items-center gap-1 text-forge-accent mb-6">
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+              </div>
+              <p class="text-forge-primary text-sm md:text-base font-semibold leading-relaxed mb-8">
+                "Bespoke is an understatement. The bi-weekly body fat DEXA scans and direct biometric tracking align my nutrition and load metrics perfectly. Unmatched in the wellness industry."
+              </p>
+            </div>
+            <div class="flex justify-between items-center border-t border-forge-border/60 pt-4">
+              <div>
+                <h4 class="text-xs font-bold text-forge-primary uppercase tracking-wider">Alexander Cole</h4>
+                <p class="text-[10px] text-forge-secondary font-medium uppercase tracking-widest mt-0.5">Venture Partner</p>
+              </div>
+              <span class="text-[10px] font-bold text-forge-accent bg-forge-accent/10 px-2 py-0.5 rounded-full">Member since '24</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-slide w-full md:w-[480px] shrink-0 p-8 border border-forge-border/50 bg-forge-bg/25 rounded-3xl flex flex-col justify-between min-h-[280px]">
+            <div>
+              <div class="flex items-center gap-1 text-forge-accent mb-6">
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-forge-accent"></i>
+              </div>
+              <p class="text-forge-primary text-sm md:text-base font-semibold leading-relaxed mb-8">
+                "FORGE is the only facility where training coaches, somatic guides, and diagnostic nutritionist specialists collaborate as a single channel. The physical progress is rapid."
+              </p>
+            </div>
+            <div class="flex justify-between items-center border-t border-forge-border/60 pt-4">
+              <div>
+                <h4 class="text-xs font-bold text-forge-primary uppercase tracking-wider">Julian Vance</h4>
+                <p class="text-[10px] text-forge-secondary font-medium uppercase tracking-widest mt-0.5">Architectural Director</p>
+              </div>
+              <span class="text-[10px] font-bold text-forge-accent bg-forge-accent/10 px-2 py-0.5 rounded-full">Member since '25</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: FAQ Accordions -->
+  <section id="faq" class="relative py-24 md:py-32 px-6 md:px-12 bg-forge-bg border-b border-forge-border/60">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16 md:mb-24">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">11 / PROTOCOL CLARITY</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight mb-6">
+          FREQUENT <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">INQUIRIES.</span>
+        </h2>
+        <p class="text-forge-secondary text-sm font-medium leading-relaxed max-w-lg mx-auto">
+          Understand the structure of private fitness calibrations, biometric evaluations, and facility schedules.
+        </p>
+      </div>
+
+      <!-- Accordion Grid Container -->
+      <div id="faq-container" class="flex flex-col gap-4">
+        
+        <!-- Accordion 1 -->
+        <div class="faq-item group bg-white border border-forge-border/55 rounded-3xl p-6 md:p-8 cursor-pointer select-none transition-all duration-300">
+          <div class="flex justify-between items-center gap-4">
+            <h3 class="text-base md:text-lg font-bold text-forge-primary transition-colors duration-300 group-hover:text-forge-accent">How is FORGE different from a commercial luxury gym?</h3>
+            <div class="w-10 h-10 rounded-full bg-forge-bg/60 border border-forge-border/40 flex items-center justify-center shrink-0 text-forge-primary group-hover:text-forge-accent transition-colors">
+              <i data-lucide="plus" class="w-5 h-5 faq-icon transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-forge-secondary text-xs md:text-sm leading-relaxed mt-6 border-t border-forge-border/40 pt-6 font-medium">
+              Unlike open commercial fitness venues, FORGE operates strictly around private, calibrated training protocols. We control floor capacity to ensure you never wait for space, and align every physical workout session with scientific biometric tracking and certified recovery protocols.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="faq-item group bg-white border border-forge-border/55 rounded-3xl p-6 md:p-8 cursor-pointer select-none transition-all duration-300">
+          <div class="flex justify-between items-center gap-4">
+            <h3 class="text-base md:text-lg font-bold text-forge-primary transition-colors duration-300 group-hover:text-forge-accent">What diagnostics are included in the onboarding profiling?</h3>
+            <div class="w-10 h-10 rounded-full bg-forge-bg/60 border border-forge-border/40 flex items-center justify-center shrink-0 text-forge-primary group-hover:text-forge-accent transition-colors">
+              <i data-lucide="plus" class="w-5 h-5 faq-icon transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-forge-secondary text-xs md:text-sm leading-relaxed mt-6 border-t border-forge-border/40 pt-6 font-medium">
+              Onboarding includes muscular mass and visceral fat assessment via clinical DEXA scans, resting metabolic rate checks (RMR baselines), kinetic movement screens for joint restrictions, and a diagnostic dietary blood panel review with certified dieticians.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="faq-item group bg-white border border-forge-border/55 rounded-3xl p-6 md:p-8 cursor-pointer select-none transition-all duration-300">
+          <div class="flex justify-between items-center gap-4">
+            <h3 class="text-base md:text-lg font-bold text-forge-primary transition-colors duration-300 group-hover:text-forge-accent">Can I pause my membership during corporate travel?</h3>
+            <div class="w-10 h-10 rounded-full bg-forge-bg/60 border border-forge-border/40 flex items-center justify-center shrink-0 text-forge-primary group-hover:text-forge-accent transition-colors">
+              <i data-lucide="plus" class="w-5 h-5 faq-icon transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-forge-secondary text-xs md:text-sm leading-relaxed mt-6 border-t border-forge-border/40 pt-6 font-medium">
+              Yes. All members receive standard travel holding allowances of up to 45 days per calendar year. During travel, you retain full access to remote biometric reviews and virtual daily protocol routines via the custom dashboard app.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div class="faq-item group bg-white border border-forge-border/55 rounded-3xl p-6 md:p-8 cursor-pointer select-none transition-all duration-300">
+          <div class="flex justify-between items-center gap-4">
+            <h3 class="text-base md:text-lg font-bold text-forge-primary transition-colors duration-300 group-hover:text-forge-accent">Are training sessions strictly one-on-one?</h3>
+            <div class="w-10 h-10 rounded-full bg-forge-bg/60 border border-forge-border/40 flex items-center justify-center shrink-0 text-forge-primary group-hover:text-forge-accent transition-colors">
+              <i data-lucide="plus" class="w-5 h-5 faq-icon transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-forge-secondary text-xs md:text-sm leading-relaxed mt-6 border-t border-forge-border/40 pt-6 font-medium">
+              Yes. All physical workout sessions in the Athletic Grid, recovery suites, and somatic pilates studios are private and scheduled 1-on-1 directly with your dedicated human performance biomechanist.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- SECTION 13: NEWSLETTER -->
+  <section id="newsletter" class="relative py-24 px-6 md:px-12 bg-forge-bg border-b border-forge-border/60">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">13 / PROTOCOL CORRESPONDENCE</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-editorial leading-tight mb-6">
+        JOIN THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">INTELLIGENCE.</span>
+      </h2>
+      <p class="text-forge-secondary text-sm leading-relaxed mb-12 max-w-md mx-auto font-medium">
+        Subscribe to receive bi-weekly research reports covering human physiology, metabolic conditioning, and luxury wellness trends.
+      </p>
+
+      <!-- Subscription input form -->
+      <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 relative z-10">
+        <input type="email" 
+               id="newsletter-email" 
+               placeholder="Enter your email address" 
+               required
+               class="flex-grow px-6 py-4 rounded-full bg-white border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium text-forge-primary transition-colors placeholder:text-forge-secondary/60">
+        <button type="submit" 
+                id="newsletter-submit" 
+                class="magnetic-btn px-8 py-4 bg-forge-primary hover:bg-forge-accent text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-sm shrink-0 focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2 active:scale-95">
+          Subscribe
+        </button>
+      </form>
+      <!-- Message feedback -->
+      <p id="newsletter-feedback" class="text-xs font-bold uppercase tracking-wider text-forge-accent mt-4 hidden"></p>
+    </div>
+  </section>
+
+  <!-- SECTION 14: CONTACT FORM -->
+  <section id="contact" class="relative py-24 md:py-32 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24">
+      
+      <!-- Left Column: Details -->
+      <div class="w-full lg:w-5/12 flex flex-col justify-between gap-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-forge-accent block mb-3">14 / INQUIRIES</span>
+          <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-editorial leading-tight mb-8">
+            BEGIN THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-forge-accent to-forge-primary">CALIBRATION.</span>
+          </h2>
+          <p class="text-forge-secondary text-sm md:text-base leading-relaxed font-medium mb-8">
+            Complete the inquiry form to apply for membership or private diagnostic coaching. Our intake specialists review submissions within 24 hours.
+          </p>
+
+          <div class="flex flex-col gap-6 text-xs font-medium">
+            <div class="flex gap-4 items-center">
+              <div class="w-10 h-10 rounded-full bg-forge-bg/60 border border-forge-border/40 flex items-center justify-center text-forge-accent">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-forge-secondary block text-[9px] uppercase tracking-widest">MEMBERSHIP SECTOR</span>
+                <a href="mailto:membership@forge.wellness" class="text-forge-primary hover:text-forge-accent transition-colors font-bold">membership@forge.wellness</a>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-center">
+              <div class="w-10 h-10 rounded-full bg-forge-bg/60 border border-forge-border/40 flex items-center justify-center text-forge-accent">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-forge-secondary block text-[9px] uppercase tracking-widest">HEADQUARTERS</span>
+                <span class="text-forge-primary font-bold">128 Mercer St, Soho, NY 10012</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social references -->
+        <div>
+          <span class="text-[9px] font-bold text-forge-secondary uppercase tracking-widest block mb-4">Follow the System</span>
+          <div class="flex gap-4">
+            <a href="#" class="text-xs font-bold text-forge-secondary hover:text-forge-accent uppercase tracking-widest transition-colors">Instagram</a>
+            <a href="#" class="text-xs font-bold text-forge-secondary hover:text-forge-accent uppercase tracking-widest transition-colors">X</a>
+            <a href="#" class="text-xs font-bold text-forge-secondary hover:text-forge-accent uppercase tracking-widest transition-colors">Spotify</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Intake Form -->
+      <div class="w-full lg:w-7/12 bg-forge-bg/30 border border-forge-border/40 rounded-3xl p-8 md:p-12 relative">
+        <form id="contact-form" class="flex flex-col gap-6 relative z-10">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex flex-col gap-2">
+              <label for="contact-name" class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Your Name</label>
+              <input type="text" 
+                     id="contact-name" 
+                     placeholder="John Doe" 
+                     required
+                     class="px-6 py-4 rounded-2xl bg-white border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium placeholder:text-forge-secondary/40">
+            </div>
+            
+            <div class="flex flex-col gap-2">
+              <label for="contact-email" class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Your Email</label>
+              <input type="email" 
+                     id="contact-email" 
+                     placeholder="john@example.com" 
+                     required
+                     class="px-6 py-4 rounded-2xl bg-white border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium placeholder:text-forge-secondary/40">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contact-protocol" class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Desired Protocol Focus</label>
+            <select id="contact-protocol" 
+                    required
+                    class="px-6 py-4 rounded-2xl bg-white border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium text-forge-secondary/80">
+              <option value="" disabled selected>Select focus target</option>
+              <option value="strength">Protocol I: Athletic Conditioning</option>
+              <option value="yoga">Protocol II: Athletic Yoga</option>
+              <option value="strength-lab">Protocol III: Strength Lab</option>
+              <option value="recovery">Protocol IV: Recovery Sanctuary</option>
+              <option value="elite">VIP Bespoke Ecosystem</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contact-goals" class="text-[10px] font-bold uppercase tracking-widest text-forge-secondary">Briefly Outline Performance Goals</label>
+            <textarea id="contact-goals" 
+                      rows="4" 
+                      placeholder="My goals include metabolic rate optimization and skeletal load increase..."
+                      required
+                      class="px-6 py-4 rounded-2xl bg-white border border-forge-border/60 focus:border-forge-accent outline-none text-xs font-medium placeholder:text-forge-secondary/40 resize-none"></textarea>
+          </div>
+
+          <button type="submit" 
+                  id="contact-submit" 
+                  class="magnetic-btn w-full py-5 bg-forge-primary hover:bg-forge-accent text-white text-xs font-bold uppercase tracking-widest rounded-2xl transition-colors duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-forge-accent focus:ring-offset-2 active:scale-[0.98]">
+            Submit Intake Profile
+          </button>
+        </form>
+        <!-- Feedback Box -->
+        <div id="contact-feedback" class="absolute inset-0 bg-white/95 rounded-3xl z-20 flex flex-col items-center justify-center text-center p-8 hidden">
+          <div class="w-16 h-16 rounded-full bg-forge-accent/15 text-forge-accent flex items-center justify-center mb-6">
+            <i data-lucide="check" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-xl font-bold uppercase tracking-tight mb-2 text-forge-primary">Intake Received</h3>
+          <p class="text-xs text-forge-secondary max-w-xs leading-relaxed font-medium">
+            Your physiological baseline profiles are queued. Our intake director Thorne will contact you within 24 hours.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 15: FOOTER -->
+  <footer id="footer" class="relative py-16 md:py-24 px-6 md:px-12 bg-forge-primary text-white overflow-hidden border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col gap-16 relative z-10">
+      
+      <!-- Top Grid: Columns -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        
+        <!-- Brand Info -->
+        <div class="col-span-2 md:col-span-2 flex flex-col gap-6">
+          <a href="#" class="group flex items-center gap-2 w-fit">
+            <span class="text-2xl font-black tracking-widest text-white">FORGE</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-forge-accent"></span>
+          </a>
+          <p class="text-white/40 text-xs font-medium leading-relaxed max-w-xs">
+            A premium physical wellness and bio-calibration lifestyle system. Designed for high performance. Built for life.
+          </p>
+        </div>
+
+        <!-- Links Col 1 -->
+        <div class="flex flex-col gap-4">
+          <span class="text-[9px] font-bold text-forge-accent uppercase tracking-widest">Sitemap</span>
+          <ul class="flex flex-col gap-2.5 text-xs text-white/50 font-medium">
+            <li><a href="#programs" class="hover:text-white transition-colors">Programs</a></li>
+            <li><a href="#facilities" class="hover:text-white transition-colors">Facilities</a></li>
+            <li><a href="#coaching" class="hover:text-white transition-colors">Coaching</a></li>
+            <li><a href="#stories" class="hover:text-white transition-colors">Stories</a></li>
+            <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Col 2 -->
+        <div class="flex flex-col gap-4">
+          <span class="text-[9px] font-bold text-forge-accent uppercase tracking-widest">Legal Systems</span>
+          <ul class="flex flex-col gap-2.5 text-xs text-white/50 font-medium">
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Charter</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms of Operations</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">DEXA Consent Form</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Access Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Center Logo Marquee -->
+      <div class="border-t border-b border-white/10 py-12 overflow-hidden flex justify-center select-none">
+        <h1 class="text-7xl sm:text-[10rem] md:text-[14rem] font-black tracking-tightest leading-none text-white/[0.03] select-none text-center">
+          FORGE
+        </h1>
+      </div>
+
+      <!-- Bottom meta bar -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] text-white/40 font-medium">
+        <span>FORGE &copy; 2026. All biological property reserved.</span>
+        
+        <!-- Back to top button -->
+        <button id="back-to-top" aria-label="Scroll to Top" class="group flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 px-4 py-2.5 rounded-full text-white/60 hover:text-white transition-all duration-300">
+          <span>Back to Top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5 group-hover:-translate-y-1 transition-transform"></i>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-[9999] bg-forge-primary/95 backdrop-blur-md flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-all duration-500 ease-out">
+    <!-- Lightbox Top: Header Actions -->
+    <div class="flex justify-between items-center w-full z-10">
+      <span id="lightbox-index" class="text-xs font-mono font-bold tracking-widest text-white/50">IMAGE 01 / 06</span>
+      <button id="lightbox-close" aria-label="Close Lightbox" class="w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all duration-300">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Lightbox Center: Image Viewport -->
+    <div class="relative flex items-center justify-center w-full max-w-5xl mx-auto h-[65vh] my-auto">
+      <!-- Prev Button -->
+      <button id="lightbox-prev" aria-label="Previous Image" class="absolute left-0 md:-left-16 z-20 w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all duration-300">
+        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Main Image Container (Clean wrapper, no borders!) -->
+      <div id="lightbox-img-wrapper" class="relative w-full h-full flex items-center justify-center overflow-hidden">
+        <img id="lightbox-img" src="" alt="Lightbox View" class="max-w-full max-h-full object-contain select-none transform scale-95 transition-all duration-500 ease-out opacity-0 rounded-2xl border border-white/10 shadow-2xl">
+      </div>
+
+      <!-- Next Button -->
+      <button id="lightbox-next" aria-label="Next Image" class="absolute right-0 md:-right-16 z-20 w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all duration-300">
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Lightbox Bottom: Metadata captions -->
+    <div class="w-full text-center max-w-2xl mx-auto z-10 pb-6">
+      <span id="lightbox-meta" class="text-[10px] uppercase font-mono tracking-widest text-forge-accent block mb-2">LOCATION / CATEGORY</span>
+      <h3 id="lightbox-title" class="text-lg md:text-xl font-bold uppercase tracking-wider text-white">IMAGE ARCHIVE CAPTION</h3>
+    </div>
+  </div>
+
+  <!-- JS Scripts Wiring -->
+  <!-- Firebase compatibility SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  
+  <!-- FORGE core scripts -->
+  <script src="./src/js/config.js"></script>
+  <script src="./src/js/firebase-service.js"></script>
+  <script src="./src/js/animations.js"></script>
+  <script src="./src/js/app.js"></script>
+
+</body>
+</html>

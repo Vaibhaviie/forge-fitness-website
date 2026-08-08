@@ -1,0 +1,259 @@
+/* FORGE - Core Design System & Styles */
+
+/* 1. Reset & Variables */
+:root {
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  --color-bg: #F7F5F2;
+  --color-primary: #171717;
+  --color-secondary: #6F6F6F;
+  --color-accent: #C88A3D;
+  --color-border: #E8E3DC;
+}
+
+/* 2. Global Styling overrides */
+html {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth custom scrollbar for premium touch */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* 3. Luxury Grain Overlay (SVG Turbulence Filter) */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+}
+
+/* 4. Glassmorphism Styles */
+.header-glass {
+  background-color: rgba(247, 245, 242, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(232, 227, 220, 0.4);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+/* 5. Preloader Curtain Animations */
+#preloader {
+  transition: opacity 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* 6. Hamburger Menu Animation Classes */
+.hamburger-active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+  background-color: #FFFFFF !important;
+}
+.hamburger-active span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+.hamburger-active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  background-color: #FFFFFF !important;
+}
+
+/* 7. Keyframes & Animation Utilities */
+@keyframes scroll-indicator-anim {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator-anim 2s cubic-bezier(0.85, 0, 0.15, 1) infinite;
+}
+
+/* Floating Blobs (Subtle luxury gradients) */
+@keyframes float-blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(5%, 10%) scale(1.1);
+  }
+}
+.animate-blob {
+  animation: float-blob 20s infinite ease-in-out;
+}
+
+/* 8. Text Mask / Staggered Text Reveal Utility */
+.word-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* 9. Magnetic button transition elements */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* Safe Area supports for newer iPhones */
+.pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 10. Infinite Scrolling Text Marquee Keyframes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+/* 11. Ripple Click Effect Classes */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(200, 138, 61, 0.35); /* brand accent gold ripple */
+  transform: scale(0);
+  animation: ripple-animation 0.6s cubic-bezier(0.1, 0.8, 0.3, 1);
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 12. Sticky Header Theme States (White to Charcoal Black transitions) */
+#main-header .brand-logo-text {
+  color: #FFFFFF;
+}
+#main-header .nav-link-item {
+  color: rgba(255, 255, 255, 0.7);
+}
+#main-header .nav-link-item:hover {
+  color: #FFFFFF;
+}
+#main-header .hamburger-bar {
+  background-color: #FFFFFF;
+}
+#main-header .desktop-nav-container {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+#main-header #menu-toggle {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrolled glass state */
+#main-header.header-glass .brand-logo-text {
+  color: #171717;
+}
+#main-header.header-glass .nav-link-item {
+  color: #6F6F6F;
+}
+#main-header.header-glass .nav-link-item:hover {
+  color: #171717;
+}
+#main-header.header-glass .hamburger-bar {
+  background-color: #171717;
+}
+#main-header.header-glass .desktop-nav-container {
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+}
+#main-header.header-glass #menu-toggle {
+  background-color: rgba(23, 23, 23, 0.04);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+/* Open mobile menu state overlays */
+#main-header.menu-open {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+#main-header.menu-open .brand-logo-text {
+  color: #FFFFFF !important;
+}
+#main-header.menu-open .hamburger-bar {
+  background-color: #FFFFFF !important;
+}
+#main-header.menu-open #menu-toggle {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 13. Methodology Cards Hover Upgrades (Cleaned) */
+/* Hover animations are now managed elegantly via 3D tilt and default shadow elevations */
+
+/* 14. 3D Transforms Performance Optimization */
+.program-card, #why-forge-cards > div, .trainer-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* 15. Biometric Pulse Wave Keyframe Animation */
+@keyframes biometric-wave {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.biometric-line-path {
+  stroke-dasharray: 600;
+  animation: biometric-wave 12s linear infinite;
+}
+
+/* 16. Active Facility Selected States */
+.facility-item.active-facility span {
+  color: #C88A3D !important;
+}
+.facility-item.active-facility .facility-text-wrapper {
+  transform: translateX(12px) !important;
+}
+.facility-item.active-facility h3 {
+  color: #171717 !important;
+}
+.facility-item.active-facility .facility-desc {
+  color: #6F6F6F !important;
+}
+.facility-item.active-facility svg,
+.facility-item.active-facility i {
+  color: #C88A3D !important;
+  opacity: 1 !important;
+  transform: translateX(4px) !important;
+}
+
+
+

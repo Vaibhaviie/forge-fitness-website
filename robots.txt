@@ -1,0 +1,6 @@
+# robots.txt for FORGE
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://busy-bell-wellness.web.app/sitemap.xml
